@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eCampusConnect</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="h-full">
+  <div id="login-page" class="relative flex items-center justify-center min-h-screen overflow-hidden">
+    <video id="login-video" autoplay loop muted>
+      <source src="assets/videos/video1.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div class="animated-gradient-overlay"></div>
+    <div class="relative z-10 bg-white/30 backdrop-blur-lg p-8 sm:p-12 rounded-2xl shadow-2xl w-full max-w-md border border-white/10 mx-4">
+      <div class="text-center mb-8">
+        <h1 class="text-3xl sm:text-4xl font-bold text-white">eCampusConnect</h1>
+        <p class="text-white/80 mt-2 text-sm sm:text-base">Sign in to your account</p>
+      </div>
+      <form id="login-form">
+        <div class="mb-4">
+          <label for="login-id" class="block text-sm font-medium text-white/90 mb-2">ID Number</label>
+          <input type="text" id="login-id" class="w-full px-4 py-3 bg-white/20 text-white placeholder-white/70 border border-white/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-white/80 transition duration-300" placeholder="e.g., 202311442" required>
+        </div>
+        <div class="mb-6">
+          <label for="login-password" class="block text-sm font-medium text-white/90 mb-2">Password</label>
+          <input type="password" id="login-password" class="w-full px-4 py-3 bg-white/20 text-white placeholder-white/70 border border-white/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-white/80 transition duration-300" placeholder="••••••••" required>
+        </div>
+        <div id="login-error" class="hidden text-red-100 bg-red-500/50 p-3 rounded-lg text-center mb-4 text-sm">
+          Invalid ID or Password. Please try again.
+        </div>
+        <button type="submit" class="w-full bg-white text-blue-600 font-semibold py-3 px-4 rounded-xl shadow-lg hover:bg-white/90 focus:outline-none focus:ring-2 focus:ring-white/80 focus:ring-offset-2 focus:ring-offset-blue-500 transition duration-300 transform hover:scale-105">
+          Sign In
+        </button>
+      </form>
+      <div class="text-center mt-4">
+        <a href="#" class="text-sm font-medium text-white/80 hover:text-white transition-colors">Forgot password?</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('login-id').value;
+        const password = document.getElementById('login-password').value;
+
+        console.log('Attempting login with:', { id, password });
+
+        // Show loading state
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = 'Signing in...';
+        submitBtn.disabled = true;
+
+        try {
+            const response = await fetch('login.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ id, password })
+            });
+
+            console.log('Response status:', response.status);
+            const data = await response.json();
+            console.log('Login response:', data);
+
+            if (data.success) {
+                // Store user data in localStorage for frontend
+                localStorage.setItem('currentUser', JSON.stringify(data.user));
+                console.log('User data stored in localStorage:', data.user);
+                
+                // Redirect based on role
+                let redirectUrl = 'student.php'; // default fallback
+                
+                if (data.user.role === 'student') {
+                    redirectUrl = 'student.php';
+                } else if (data.user.role === 'faculty') {
+                    redirectUrl = 'faculty.php';
+                } else if (data.user.role === 'admin') {
+                    redirectUrl = 'admin.php';
+                } else if (data.user.role === 'programChair') {
+                    redirectUrl = 'programChair.php';
+                } else if (data.user.role === 'dean') {
+                    redirectUrl = 'dean.php';
+                }
+                
+                console.log('Redirecting to:', redirectUrl);
+                window.location.href = redirectUrl;
+            } else {
+                document.getElementById('login-error').textContent = data.message || 'Invalid ID or Password';
+                document.getElementById('login-error').classList.remove('hidden');
+            }
+        } catch (error) {
+            console.error('Login error:', error);
+            document.getElementById('login-error').textContent = 'Connection error. Please try again.';
+            document.getElementById('login-error').classList.remove('hidden');
+        } finally {
+            // Reset button state
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+[30-Nov-2025 06:36:03 Europe/Berlin] Faculty API Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'condition, location, updated_at
+                    FROM weather_data 
+    ...' at line 1
+[30-Nov-2025 06:36:05 Europe/Berlin] Faculty API Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'condition, location, updated_at
+                    FROM weather_data 
+    ...' at line 1
+[30-Nov-2025 06:36:06 Europe/Berlin] Faculty API Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'condition, location, updated_at
+                    FROM weather_data 
+    ...' at line 1
+[30-Nov-2025 06:36:09 Europe/Berlin] Faculty API Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'condition, location, updated_at
+                    FROM weather_data 
+    ...' at line 1
+[30-Nov-2025 06:36:12 Europe/Berlin] Faculty API Error: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'condition, location, updated_at
+                    FROM weather_data 
+    ...' at line 1
